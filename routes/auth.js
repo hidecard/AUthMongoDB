@@ -28,6 +28,7 @@ router.post('/register', async (req, res) => {
         return res.redirect('/api/auth/login');
     }
     catch(err){
+        console.error('Registration error:', err);
         return res.render('register', { message: 'Server error. Please try again later.' });
     }
 });
@@ -50,7 +51,7 @@ router.post('/login', async (req, res) => {
 
         req.session.user = user;
 
-        return user.role === 'admin' ? res.redirect('/api/admin/dashboard') : res.redirect('/api/home');
+        return user.role === 'admin' ? res.redirect('/api/auth/dashboard') : res.redirect('/api/auth/home');
 
     }
     catch(err){
@@ -77,3 +78,5 @@ router.get('/logout', (req, res) => {
         res.redirect('/api/auth/login');
     });
 });
+
+module.exports = router;

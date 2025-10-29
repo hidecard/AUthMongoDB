@@ -1,8 +1,6 @@
-const mongose = require('mongoose');
+const mongoose = require('mongoose');
 
-mongose.connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
+mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/authmongodb', {
 }).then(()=>{
     console.log('MongoDB connected');
 })
@@ -10,4 +8,4 @@ mongose.connect(process.env.MONGO_URI, {
     console.log('MongoDB connection error:', err);
 })
 
-module.exports = mongose;
+module.exports = mongoose;
